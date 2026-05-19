@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Parlante Studio</title>
+  <desc id="desc">Parlante portátil color verde con controles superiores.</desc>
+  <rect width="900" height="700" fill="#f8fafc"/>
+  <circle cx="450" cy="350" r="245" fill="#dbeafe"/>
+  <rect x="280" y="190" width="340" height="360" rx="54" fill="#134e4a"/>
+  <circle cx="450" cy="370" r="112" fill="#ffffff" opacity=".9"/>
+  <circle cx="450" cy="370" r="58" fill="#0f766e"/>
+  <rect x="355" y="235" width="190" height="26" rx="13" fill="#99f6e4"/>
+  <circle cx="395" cy="300" r="18" fill="#ccfbf1"/>
+  <circle cx="450" cy="300" r="18" fill="#ccfbf1"/>
+  <circle cx="505" cy="300" r="18" fill="#ccfbf1"/>
+</svg>

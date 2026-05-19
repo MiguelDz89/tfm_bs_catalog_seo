@@ -1,0 +1,37 @@
+<main class="catalog-page">
+  <section class="intro">
+    <p class="eyebrow">Catálogo público</p>
+    <h1>Productos destacados disponibles para explorar</h1>
+    <p>
+      Consulta categorías, precios, disponibilidad y fichas optimizadas para indexación en buscadores.
+    </p>
+  </section>
+
+  <section class="category-strip" aria-label="Categorías">
+    @for (category of categories; track category.slug) {
+      <a [routerLink]="['/categoria', category.slug]">{{ category.name }}</a>
+    }
+  </section>
+
+  <section class="product-grid" aria-label="Productos destacados">
+    @for (product of products; track product.id) {
+      <article class="product-card">
+        <a [routerLink]="['/productos', product.slug]" class="product-media">
+          <img
+            [ngSrc]="product.imageUrl"
+            [alt]="product.imageAlt"
+            [width]="product.imageWidth"
+            [height]="product.imageHeight"
+          />
+        </a>
+        <div class="product-copy">
+          <p>{{ product.categoryName }}</p>
+          <h2>
+            <a [routerLink]="['/productos', product.slug]">{{ product.name }}</a>
+          </h2>
+          <strong>{{ product.price | currency: product.currency }}</strong>
+        </div>
+      </article>
+    }
+  </section>
+</main>

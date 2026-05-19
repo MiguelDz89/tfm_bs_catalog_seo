@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Soporte para laptop</title>
+  <desc id="desc">Soporte ergonómico de aluminio para laptop.</desc>
+  <rect width="900" height="700" fill="#fbfaf7"/>
+  <circle cx="450" cy="350" r="245" fill="#fde68a"/>
+  <path d="M250 438h400" stroke="#1f2937" stroke-width="32" stroke-linecap="round"/>
+  <path d="M355 430l95-205 95 205" fill="none" stroke="#374151" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="315" y="188" width="270" height="56" rx="18" fill="#0f766e"/>
+  <rect x="330" y="244" width="240" height="28" rx="14" fill="#99f6e4"/>
+</svg>

@@ -1,0 +1,44 @@
+@if (product) {
+  <main class="product-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      @for (item of breadcrumbs; track item.url; let last = $last) {
+        @if (last) {
+          <span aria-current="page">{{ item.name }}</span>
+        } @else {
+          <a [href]="item.url">{{ item.name }}</a>
+        }
+      }
+    </nav>
+
+    <section class="product-layout">
+      <div class="product-image">
+        <img
+          [ngSrc]="product.imageUrl"
+          [alt]="product.imageAlt"
+          [width]="product.imageWidth"
+          [height]="product.imageHeight"
+          priority
+        />
+      </div>
+
+      <article class="product-info">
+        <p class="category">{{ product.categoryName }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="description">{{ product.description }}</p>
+        <p class="price">{{ product.price | currency: product.currency }}</p>
+        <p class="stock" [class.out]="product.stock === 0">
+          @if (product.stock > 0) {
+            En stock: {{ product.stock }} unidades
+          } @else {
+            Sin stock disponible
+          }
+        </p>
+      </article>
+    </section>
+  </main>
+} @else {
+  <main class="product-page">
+    <h1>Producto no encontrado</h1>
+    <p>El producto solicitado no existe en el catálogo.</p>
+  </main>
+}

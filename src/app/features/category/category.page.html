@@ -1,0 +1,47 @@
+@if (category) {
+  <main class="category-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      @for (item of breadcrumbs; track item.url; let last = $last) {
+        @if (last) {
+          <span aria-current="page">{{ item.name }}</span>
+        } @else {
+          <a [href]="item.url">{{ item.name }}</a>
+        }
+      }
+    </nav>
+
+    <header class="category-header">
+      <h1>{{ category.name }}</h1>
+      <p>{{ category.description }}</p>
+    </header>
+
+    <section class="product-grid" aria-label="Productos de la categoría">
+      @for (product of products; track product.id) {
+        <article class="product-card">
+          <a [routerLink]="['/productos', product.slug]" class="product-media">
+            <img
+              [ngSrc]="product.imageUrl"
+              [alt]="product.imageAlt"
+              [width]="product.imageWidth"
+              [height]="product.imageHeight"
+            />
+          </a>
+          <div class="product-copy">
+            <h2>
+              <a [routerLink]="['/productos', product.slug]">{{ product.name }}</a>
+            </h2>
+            <p>{{ product.description }}</p>
+            <strong>{{ product.price | currency: product.currency }}</strong>
+          </div>
+        </article>
+      } @empty {
+        <p>No hay productos publicados en esta categoría.</p>
+      }
+    </section>
+  </main>
+} @else {
+  <main class="category-page">
+    <h1>Categoría no encontrada</h1>
+    <p>La categoría solicitada no existe en el catálogo.</p>
+  </main>
+}

@@ -5,9 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:ssr": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:catalog": "node dist/catalog/server/server.mjs"
+    "serve:ssr": "node dist/catalog/server/server.mjs",
+    "serve:ssr:catalog": "node dist/catalog/server/server.mjs",
+    "preview:ssr": "npm run build:ssr && npm run serve:ssr"
   },
   "prettier": {
     "printWidth": 100,
